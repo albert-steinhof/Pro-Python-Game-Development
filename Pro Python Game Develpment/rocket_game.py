@@ -22,12 +22,12 @@ size_img_red = pygame.transform.rotate(pygame.transform.scale(spaceship_red, (10
 size_img_yellow = pygame.transform.rotate(pygame.transform.scale(spaceship_yellow, (100, 100)), 90)
 
 # Define rect positions and sizes
-red = pygame.Rect(500, 300, 55, 40)
-yellow = pygame.Rect(100, 300, 55, 40)
+red = pygame.Rect(500, 300, 100, 100)
+yellow = pygame.Rect(100, 300, 100, 100)
 rectangle=pygame.Rect(345,0,10,700)
 VEL = 5  # Movement speed
 
-def bullet(yellow_bullets, red_bullets, yellow, red):
+def bulletd(yellow_bullets, red_bullets, yellow, red):
     for i in yellow_bullets:
         i.x+=bullet_velocity
         if red.colliderect(i):
@@ -99,10 +99,25 @@ while True:
             elif event.key==pygame.K_j and len(red_bullets)<max_bullets:
                 bullet=pygame.Rect(red.x, red.y + red.height//2-2,10,5)
                 red_bullets.append(bullet)
+        if event.type==red_hit:
+            red_health=red_health-1
+        elif event.type==yellow_hit:
+            yellow_health=yellow_health-1
+    winner_text=""
+    if red_health<=0:
+        winner_text="Yellow wins!"
+    elif yellow_health<=0:
+        winner_text="Red wins!"
+    if winner_text!="":
+        draw_text=font.render(winner_text, True, "white")
+        screen.blit(draw_text, (WIDTH/2-draw_text.get_width()/2, HEIGHT/2-draw_text.get_height()/2))
+        pygame.display.update()
+        pygame.time.delay(5000)
+        break
 
     keys_pressed = pygame.key.get_pressed()
     red_spaceship(keys_pressed, red)
     yellow_spaceship(keys_pressed, yellow)
     display_on_screen(red, yellow, red_bullets, yellow_bullets, red_health, yellow_health)
-    bullet(yellow_bullets, red_bullets, yellow, red)
+    bulletd(yellow_bullets, red_bullets, yellow, red)
     
